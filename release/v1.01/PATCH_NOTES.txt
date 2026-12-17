@@ -1,0 +1,18 @@
+LOCK 'N' CHASE — v1.01 maintenance patch
+
+Fix: initialize POKEY SKCTL ($D20F) and its OS shadow SSKCTL ($0232)
+to $03 at startup, after resetting SKCTL to zero with the audio muted.
+This prevents an inherited asynchronous serial receive mode from holding
+audio timers after a disk or high-speed SIO loader launches the XEX.
+AUDCTL was already cleared by v1.0. No changes to notes, durations,
+volume, gate mechanics, controls, scoring or other gameplay logic.
+
+Build with Python 3: python build_release.py
+Standard XEX, developer XEX, 16K CAR and raw ROM are generated.
+The original v1.0 manual remains applicable.
+
+Nine targeted test scripts passed, including test_boot_audio.py:
+24 dirty-loader cases (6 initial register values x 2 video standards x
+2 XEX editions), actual XEX loading and music/bonus transitions.
+Instruction-level tests do not emulate POKEY waveforms or a real boot menu.
+The reported fix remains to be confirmed using the affected loader.

@@ -1,0 +1,33 @@
+LOCK 'N' CHASE — ATARI 8-BIT
+Version 1.0 / 30 November 2026
+
+FINAL RELEASE
+The standard XEX, developer XEX and 16 KB cartridge preserve the v0.18 release candidate. Only the three title-version bytes changed (0.18 -> 1.00); the CAR checksum was updated accordingly. No gameplay or timing changes. The project owner reported v0.18 working, after confirming v0.17 XEX on Atari 800, 48 KB, OS-B. The video standard and physical-versus-emulator status of that test were not specified. Cartridge was reported working in the release-candidate feedback; no independent hardware certification is claimed.
+
+FEATURES
+- 92 coins, ten vault treasures, repeatable heart vault, five starting lives.
+- 48 manual thresholds, 27 horizontal random green gates, two manual red locks.
+- Door warnings, single-door police immobilization, corner trapping bonuses.
+- Yellow coins, blue walls, white markings, multicolour thief and animated officers.
+- Four speeds, vault-specific police rates, entry/respawn head starts.
+- Original-style background pulse and money melody, adapted POKEY audio.
+- Single-player and alternating two-player games, shared or separate joysticks.
+- Six-digit scores, extra life at 20k, speed increase at 100k, rollover at 300k.
+- Title screen, silent attract mode, progress icons, high score in RAM.
+
+DEVELOPMENT HISTORY
+v0.1–0.6: Core engine, movement, four police, doors, scoring, lives and bonuses.
+v0.7–0.10c: Maze reconstruction, separate navigation grid and wall/door artwork.
+v0.11–0.12c: Sprite engine, multicolour thief, police glances, sound and bonus placement.
+v0.13–0.15d: Title/demo, four speeds, two-player state, corrected lock traversal and font.
+v0.16a–0.16n: Door timing, traps, coin colours, vault progression, audio, scoring, gate expansion, side spawns, random horizontal green gates, developer edition and tempo refinement.
+v0.17: Memory layout compatibility and restricted-memory tests; Atari 800 48K OS-B confirmed by project owner.
+v0.18: Standard 16 KB cartridge, relocated snapshots, release candidate.
+v1.0: Release packaging, version stamp, documentation, manual, fresh automated tests.
+
+KNOWN LIMITATIONS / INTENTIONAL DIFFERENCES
+Not a cycle-exact Intellivision implementation. AI, timing, colours, artwork and sound are approximations. Red gates can appear purple during money-bag police stun due to the shared GTIA colour. High score is volatile. Late-vault playability is not fully manually verified. Some original glitches are intentionally not reproduced. No persistent score file. 48 KB recommended; theoretical 32 KB cartridge support is not verified in real hardware or emulator. PAL/NTSC CPU-level tests pass; detailed real hardware coverage beyond user testing remains open.
+
+CREDITS AND RIGHTS
+Original game: Data East. Intellivision edition: Mattel Electronics. Project direction, testing, reference screenshots and audio: project owner. Atari assembly, build tooling, test and documentation assistance: ChatGPT. Behavioural reference: Dale Hoffman, Intellivision Lock 'n' Chase Text Game Instructions and Strategy Guide v1.0, July 12, 2024, and original Mattel manual. Gameplay and sound references supplied during development.
+Unofficial fan conversion, not endorsed by the original rights holders or Atari. Original names, trademarks, artwork, music and game design rights remain with their owners. This package is for private evaluation; obtain appropriate permissions before public redistribution. No third-party ROM, manual scan or captured audio is bundled.

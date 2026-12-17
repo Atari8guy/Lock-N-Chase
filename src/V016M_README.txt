@@ -1,0 +1,3 @@
+Lock 'n' Chase v0.16m — green gate leading-edge timing guard
+Based on v0.16l. Four palette lookup entries change from $2C yellow to $C6 green, covering the two blank scanlines immediately before each horizontal automatic gate band. The normal yellow restore timing is unchanged. Title version changes to M. No gameplay, sound, geometry or gate art changes. Standard executable is the same size, with five changed bytes. Tested: test_sprites (161 thief heights and simulated initial WSYNC delays), test_horizontal_auto (all 27 horizontal locations, PAL/NTSC), test_antic_lists, test_reference_audio, test_tuning. Instruction/register model only, not cycle-accurate ANTIC/GTIA. Altirra confirmation required. Full suite not rerun.
+Build: python build.py; python build_dev.py.

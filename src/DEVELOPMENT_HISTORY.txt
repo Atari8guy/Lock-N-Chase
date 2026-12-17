@@ -1,0 +1,232 @@
+Lock 'n' Chase v0.16a -- red door fidelity
+=========================================
+Based on confirmed v0.15d. Reference: Dale Hoffman, Intellivision Lock 'n'
+Chase Text Game Instructions and Strategy Guide v1.0 (July 12, 2024),
+Red Doors and Cops sections. Timings are the guide's approximate values.
+
+Speed     Closed (sec)     Warning starts (sec after closing)
+Blue      25               15
+Green     21               13
+Red       17               10
+White     13                5
+
+Red lock timer is now a 10 Hz divider (5 PAL or 6 NTSC frames). Timers
+pause during capture/other player turns, as before. Locking between ticks
+can shorten the first interval by less than 0.1 second. Warning alternates
+solid and invisible every 0.4 second; collision remains locked. This is a
+flashing approximation of the original transparent warning, without extra
+font slots. The last-crossed-lock selection and maximum two locks are intact.
+
+Manual gates can close over police but not the thief. A cop overlapping or
+committed to a doorway is held in its current animation position until the
+associated door opens. Detection uses the navigation anchors, with an extra
+check for the offset vertical door artwork; exact pixel-level trapping and
+occasional high-speed escapes are not implemented. Single-door holding awards
+no points; existing four-corner trapping awards are unchanged. Respawning
+resets cop holds. Green doors retain their previous timing/occupied guard.
+
+Per-player red-clock phase is stored in existing snapshot state. Code is
+relocated to $1A00-$46A1; screen starts $4800. Target remains 64 KB XL/XE.
+Build: python3 build.py (self-contained assembler; no dependencies).
+All thirteen test*.py scripts passed, including test_red_doors.py with all
+four speeds at 50/60 Hz and all 16 manual gates, warning art, adjacent coin
+preservation, multi-cop holds and separate releases. These are CPU-level
+checks, not cycle-accurate Atari video/emulator tests. Playtesting is needed
+for trapping feel, warning appearance, timing and performance.
+
+Previous release notes follow.
+
+LOCK N CHASE - Atari 8-bit v0.14
+================================
+New in v0.14: four selectable game speeds, using SELECT on the title screen.
+START or fire begins the game. OPTION returns to the title. START restarts
+at the chosen speed. The selection survives title/demo/game transitions.
+
+Setting       Indicator       Thief / police steps per second
+Slowest       Blue            35 / 28
+Slow (default) Green          50 / 40 (identical to v0.13a)
+Fast          Pink-red        55 / 45
+Fastest       White           60 / 50
+
+The four speeds and indicator colours follow the original Intellivision
+manual. The exact rates are Atari tuning estimates, not ROM-derived values.
+Reference: https://manuals.plus/m/75255111af903969815c85020cb1bad0f480ad39c4faed23cd3f791a25513313
+The faster modes may perform two thief steps per PAL frame. Timed bonuses,
+door timers, music and stun durations retain their original clock rates.
+No maze, treasure, scoring, sprite or police pathfinding changes.
+Game code now loads at $1E00-$46B8 (formerly $2000); the screen remains at
+$4800. Standard 64 KB XL/XE target. Two-player mode is not yet implemented.
+
+Build: python3 build.py. Run test.py, test_audio.py, test_door_art.py,
+test_positions.py, test_progress.py, test_sprites.py, test_title.py and
+ test_difficulty.py. See test_results.txt. Instruction-level verification
+only; actual Altirra/Atari raster timing and smoothness, particularly at
+faster speeds, require testing.
+
+Previous v0.13a notes:
+
+LOCK N CHASE - Atari 8-bit v0.13a
+=================================
+- Game-over message shifted left; lives counter at column 38, outside text.
+- Right-edge treasure progress: current vault icon plus previously cleared
+  vault types, stacked upward from the bottom. Reuses existing bonus glyphs.
+  Repeated heart vaults do not add duplicate icons. Pickups do not advance
+  the vault stack. New games and demos reset the display.
+- All previous gameplay, maze, sound and character graphics retained.
+- Code/data end at $4778. Screen memory still begins at $4800.
+- Build: python3 build.py. Run the previous six test scripts plus
+  python3 test_progress.py. All pass; Altirra and hardware testing outstanding.
+
+Previous v0.13 notes:
+
+LOCK N CHASE - Atari 8-bit v0.13
+================================
+New in v0.13: title screen and demonstration mode. Stable v0.12c gameplay,
+maze, bonus locations, sprites, raster colours and POKEY sound are retained.
+
+Controls:
+  At title or demo: START or joystick fire starts a fresh game.
+  During game: joystick moves, fire locks a doorway, START restarts.
+  OPTION returns to title (abandons current game, retains high score).
+  SELECT is reserved for future difficulty/player selection.
+
+Title uses the ROM character set, ANTIC 2 text and ANTIC 7 double-height logo.
+After 10 seconds without input, a silent scripted demonstration starts using
+normal gameplay, movement and police AI. It returns to title after capture
+or 20 seconds. Demonstration points do not affect the real high score.
+Scores are retained in RAM only. Difficulty and two-player mode are not yet
+implemented. The title design is new, not a pixel-exact Intellivision title.
+
+Memory: engine and data $2000-$4743, game/title screen $4800-$4bff,
+PMG $5000-$57ff, navigation $6000-$65ec, actor/audio/menu state $6700-$6763,
+custom font $7000-$73ff. State moved from $4600 to make space for title code.
+
+Build: python3 build.py (self-contained assembler; outputs XEX and ASM).
+Run all tests: python3 test.py; python3 test_door_art.py; python3 test_positions.py;
+python3 test_audio.py; python3 test_sprites.py; python3 test_title.py.
+Instruction-level tests only; no Altirra/video/audio emulation in this build.
+See test_results.txt for output. baseline.asm is the previous v0.12c source.
+
+Earlier development notes follow (historical, some addresses superseded):
+
+LOCK N CHASE - Atari 8-bit prototype 0.12c
+
+New in 0.12c:
+- Police independently look left/right while walking in any direction.
+  The gaze clock is staggered for each officer and does not affect AI.
+- The thief's hat bobs by one scanline on alternating gait poses.
+- Three-color thief (purple, yellow, red) using a dynamic ANTIC DLI
+  and WSYNC-synchronized COLPM0 updates, eight scanlines per sprite.
+  No player/missile multiplexing or background sprite writes.
+- Raster timing and flicker need real Atari/Altirra verification; the
+  instruction-level tests only trace the register writes and DLI placement.
+- Unchanged maze, doors, bonus positions, starting position, game rules,
+  audio, movement cadence and four hardware police sprite allocations.
+
+Build: python3 build.py
+Test: python3 test.py; python3 test_door_art.py; python3 test_positions.py;
+      python3 test_sprites.py; python3 test_audio.py
+baseline.asm is the v0.12b source for comparisons.
+
+--- Previous release history ---
+Version 0.12b: treasure moved directly below money, centered on the next
+continuous horizontal corridor (18,28). Money (18,20) and spawn (28,38)
+unchanged. No other gameplay or graphics changes.
+
+LOCK N CHASE - Atari 8-bit prototype 0.12a
+========================================
+Standard 64 KB XL/XE; joystick port 1; no VBXE or expanded memory.
+Joystick: move. Fire: lock the last marked doorway passed (two at once).
+START: restart. Collect all 92 coins and leave through an unlocked vault exit.
+
+New in 0.12a:
+- Money remains at the central position (18,20); all ten treasures appear
+  in the lower-right interior passage (24,32) in v0.12a (superseded in v0.12b).
+- The thief starts and respawns at the lower vault entrance (28,38).
+  Move up to enter; the closed gate blocks returning until all coins are gone.
+- Bonus pickup and rendering use the same coordinates, and both locations
+  are repainted on item changes to preserve underlying uncollected coins.
+- No changes to map data, sprite art, sounds, scoring, or movement cadence.
+- Run python3 test_positions.py in addition to the existing regression suite.
+- Instruction-level tests passed; visual and gameplay confirmation in Altirra
+  or on Atari hardware remains outstanding.
+
+Previous changes in 0.12:
+- Nonblocking three-channel POKEY audio, ticked at 50 Hz on PAL and NTSC.
+- Alternating coin pips on channel 1; effects and two-voice cues on 2/3.
+- Distinct manual lock/reopen, bonus appearance, treasure, money bag,
+  trap, extra life, vault, capture, game-over and new-game cues.
+- Higher priority cues preempt lower priority ones; coins do not interrupt
+  rewards. Capture silences the coin voice. START resets all audio.
+- Automatic green doors are intentionally silent; no continuous music.
+- Original-style newly composed cues, not exact Intellivision transcriptions.
+- Gameplay and generated artwork unchanged; register/timing tests pass.
+  Actual sound, mix, pitch and performance require Altirra/hardware testing.
+- Build: python3 build.py. Run python3 test.py, python3 test_door_art.py,
+  python3 test_sprites.py and python3 test_audio.py from this directory.
+
+Previous changes in 0.11:
+- P0 displays the thief; P1-P3 and the four combined normal-width missiles
+  display four equally detailed 8x8 police sprites. No sprite multiplexing.
+- GTIA fifth-player mode ($11 PRIOR) makes the fourth officer share PF3,
+  the pink-red coin/door color. The thief uses a single pale-gold sprite
+  instead of separate gold/pink layers; facial details use negative space.
+- Police colors: blue, amber-yellow, green, pink-red. All share four
+  directional two-frame gaits and two alternating immobilized silhouettes.
+  Three turn purple when stunned; the fourth retains pink-red so doors
+  and coins do not change color. Capture collapses to the thief's hat.
+- No changes to the navigation, gates, scoring, speed or gameplay rules.
+- python3 test_sprites.py verifies PMG data, register writes, isolated
+  sprite buffers, animation and unchanged maze art. Not video emulation.
+  GTIA fifth-player rendering, actual colors and flicker need Altirra testing.
+
+Previous changes in 0.10c:
+- Removed the two white dots in every open manual doorway. White markings
+  now extend to the corridor edges at all manual and automatic gates.
+- Closed horizontal red and green gates align with their wall markings;
+  vertical red gates span the full 16-scanline channel. Vertical art is
+  shifted to the existing pillar centreline (left of the logical anchor).
+- Preserves adjacent coins even when a gate closes or a coin is collected.
+  Navigation map, logical gate locations, coin positions and timing unchanged.
+- Run python3 test_door_art.py for pixel-level verification of all 18 doors.
+  Preview includes a second image of two red and one green door closed.
+- Actual Altirra/hardware testing is still needed for visual/collision alignment.
+
+Previous changes in 0.10b:
+- Added horizontal and vertical interior wall markings, using white $0E
+  instead of pale blue $8A. Gate marks and the dollar sign share this color.
+- Blue wall fill, corridor geometry, navigation, coins and doors unchanged.
+
+Previous changes in 0.10a:
+- Joined outer outline corners, added side branches, centered horizontal
+  highlights and joined long central wall pillars. All line artwork is clipped
+  to existing blue wall pixels; collision map, speed and palette unchanged.
+- 18 extra character glyphs use spare punctuation slots. Original tunnel cap
+  glyphs are preserved; layout_old.py is retained as a compatibility baseline.
+- Tested with the existing interpreter; not yet tested in Altirra.
+
+Previous changes in 0.10:
+- Reconstructed corridor topology from the original Intellivision screenshot:
+  five principal horizontal runs, side extensions, staggered exits and central
+  bonus enclosure. Still hand-traced, not an exact pixel or ROM-derived map.
+- Independent 160-color-clock x 168-scanline artwork, packed into ANTIC 4
+  character glyphs. The 37x41 navigation grid uses four-clock/four-line steps
+  and is independent from the wall graphics. Map RAM $6000, font RAM $7000.
+- 92 coins, repositioned gates and four corner trapping regions. Coin placement
+  and door positions remain an approximation; additional dots along vertical
+  passages retain the exact coin total. Horizontal thin automatic green gates.
+- Buffered fire request (10 frames); reject closures near any actor's current
+  or in-flight position. Fine-grid collision prevents clipping into locked doors.
+- Previous movement cadence and sprite artwork preserved; police continue
+  straight at intermediate waypoints when possible. AI may feel different
+  with the new corridor layout. Existing sound and gameplay rules retained.
+- Existing $84 blue wall and $8A outline palette preserved.
+
+Build: python3 build.py (self-contained NMOS 6502 assembler, emits XEX/ASM).
+Tests: python3 test.py; python3 test_door_art.py; python3 test_sprites.py
+(instruction interpreter; not an Atari video emulator).
+Preview: python3 preview.py (Pillow required; screen RAM decode, no sprites/HUD).
+See test_results.txt for actual test output. Tests were adapted to the new
+navigation coordinates. No Altirra or real Atari execution performed; actual
+frame timing, visual alignment, responsiveness and difficulty require testing.
+Reference: https://intvfunhouse.com/mattel/games/lock-01.png

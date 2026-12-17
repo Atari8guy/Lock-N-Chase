@@ -1,0 +1,3 @@
+Lock 'n' Chase v0.16n — music tempo adjustment
+Based on the user-tested v0.16m. The background pulse's note durations change from 5,3,4,2 to 6,4,5,3 (14 to 18 ticks, 77.8% original tempo). The repeating money appearance cue changes from 70 to 88 ticks (79.5% original tempo). Quantized to the existing 50 Hz audio clock on PAL and NTSC. All pitches, volumes, other cues, timers, gate graphics, and gameplay remain unchanged. Each executable differs by exactly 12 bytes including its title version character. Tests passed: test_music_tempo, test_audio, test_reference_audio, test_antic_lists, test_bonus_timing, test_tuning. Instruction-level tests, not actual POKEY/Altirra sound playback. Full regression suite not rerun.
+Build: python build.py; python build_dev.py.
