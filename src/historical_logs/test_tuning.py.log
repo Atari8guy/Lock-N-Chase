@@ -1,0 +1,2 @@
+PASS 50 Hz: startup/respawn/later-vault delays, unchanged auto hold, all 32 doubled cycle lengths
+PASS 60 Hz: startup/respawn/later-vault delays, unchanged auto hold, all 32 doubled cycle lengths

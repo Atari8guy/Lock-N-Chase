@@ -1,0 +1,2 @@
+PASS True 96 actual crossings and manual locks at all shared thresholds
+PASS False 96 actual crossings and manual locks at all shared thresholds

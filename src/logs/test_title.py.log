@@ -1,0 +1,3 @@
+PASS: PAL title, 10s idle, moving demo, silent audio, high-score isolation, fire/START, OPTION, fresh game and demo return.
+PASS: NTSC title, 10s idle, moving demo, silent audio, high-score isolation, fire/START, OPTION, fresh game and demo return.
+PASS: both title-screen start inputs.

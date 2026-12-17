@@ -1,0 +1,2 @@
+PASS True 27 horizontal automatic locations, solid red and green glyphs, collision, no coin pixels on green bands, reopening, exclusivity and random coverage
+PASS False 27 horizontal automatic locations, solid red and green glyphs, collision, no coin pixels on green bands, reopening, exclusivity and random coverage

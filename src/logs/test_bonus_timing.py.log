@@ -1,0 +1,8 @@
+PASS PAL speed 1 all 7 bonus events, 12 seconds, actual main loop expiry and appearance audio
+PASS PAL speed 2 all 7 bonus events, 10 seconds, actual main loop expiry and appearance audio
+PASS PAL speed 3 all 7 bonus events, 8 seconds, actual main loop expiry and appearance audio
+PASS PAL speed 4 all 7 bonus events, 6 seconds, actual main loop expiry and appearance audio
+PASS NTSC speed 1 all 7 bonus events, 12 seconds, actual main loop expiry and appearance audio
+PASS NTSC speed 2 all 7 bonus events, 10 seconds, actual main loop expiry and appearance audio
+PASS NTSC speed 3 all 7 bonus events, 8 seconds, actual main loop expiry and appearance audio
+PASS NTSC speed 4 all 7 bonus events, 6 seconds, actual main loop expiry and appearance audio

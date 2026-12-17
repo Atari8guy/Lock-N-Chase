@@ -1,0 +1,12 @@
+PASS 50 Hz, speed 1 duration 25 warning after 15 seconds
+PASS 50 Hz, speed 2 duration 21 warning after 13 seconds
+PASS 50 Hz, speed 3 duration 17 warning after 10 seconds
+PASS 50 Hz, speed 4 duration 13 warning after 5 seconds
+PASS 50 Hz: all red doors hold multiple officers, maintain closed collision during warning, preserve adjacent coin, release on reopening without a single-door score
+PASS 50 Hz: independent slots and respawn clears obsolete cop hold flags
+PASS 60 Hz, speed 1 duration 25 warning after 15 seconds
+PASS 60 Hz, speed 2 duration 21 warning after 13 seconds
+PASS 60 Hz, speed 3 duration 17 warning after 10 seconds
+PASS 60 Hz, speed 4 duration 13 warning after 5 seconds
+PASS 60 Hz: all red doors hold multiple officers, maintain closed collision during warning, preserve adjacent coin, release on reopening without a single-door score
+PASS 60 Hz: independent slots and respawn clears obsolete cop hold flags

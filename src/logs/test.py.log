@@ -1,0 +1,8 @@
+PASS: 37x41 map, 92 reachable coins in all 10 vaults, both tunnel wraps and static sprite clearance.
+PASS: actual movement collects every coin, both exits advance vault, score preserved.
+PASS: four-step smooth interpolation and two-step late turning.
+PASS: PAL 50/40 movement steps per second and 600 frames of police navigation.
+PASS: NTSC 50/40 movement steps per second and 600 frames of police navigation.
+PASS: two-door limit, fine collision, occupied-door guard, timed red and green gate reopening.
+PASS: four corner traps, both gate orders and vault tunnel modes, all bonus scores and confinement.
+PASS: seven loot events, all bag and treasure scores, immunity, capture, lives, game over, restart, extra life, high score.

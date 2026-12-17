@@ -1,0 +1,4 @@
+PASS cartridge bootstrap, protected ROM, title PAL
+PASS: PAL OPTION selection, alternating turns, independent maps/coins/treasures/doors/lives/scores, controller 2/shared controls, elimination, restart, demo isolation.
+PASS cartridge bootstrap, protected ROM, title NTSC
+PASS: NTSC OPTION selection, alternating turns, independent maps/coins/treasures/doors/lives/scores, controller 2/shared controls, elimination, restart, demo isolation.

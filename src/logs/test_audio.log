@@ -1,0 +1,3 @@
+PASS: PAL all 11 cues, 50 Hz sequence lengths, coin suppression, priority, silence, capture/game-over ticking and restart.
+PASS: NTSC all 11 cues, 50 Hz sequence lengths, coin suppression, priority, silence, capture/game-over ticking and restart.
+PASS: gameplay event hooks for coin, doors, bonus appearance, both loot pickups, extra life and vault transition.

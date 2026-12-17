@@ -1,0 +1,10 @@
+PASS: PAL SLOWEST 35 28 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: PAL SLOW 50 40 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: PAL FAST 55 45 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: PAL FASTEST 60 50 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: SELECT edge, cycle, menu text, start/restart and OPTION retain difficulty.
+PASS: NTSC SLOWEST 35 28 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: NTSC SLOW 50 40 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: NTSC FAST 55 45 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: NTSC FASTEST 60 50 steps/sec; dot, independent clocks, 600 frames navigation.
+PASS: SELECT edge, cycle, menu text, start/restart and OPTION retain difficulty.

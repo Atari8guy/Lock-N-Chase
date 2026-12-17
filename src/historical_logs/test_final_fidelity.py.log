@@ -1,0 +1,4 @@
+PASS PAL fixed HUD colors, both controllers, yellow exits, PF3 stun and held-cop pose
+PASS NTSC fixed HUD colors, both controllers, yellow exits, PF3 stun and held-cop pose
+PASS PAL developer jump to all 10 vaults, E/S/R score events and real frame keyboard dispatch
+PASS NTSC developer jump to all 10 vaults, E/S/R score events and real frame keyboard dispatch

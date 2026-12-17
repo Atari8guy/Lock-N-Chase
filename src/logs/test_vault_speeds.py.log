@@ -1,0 +1,10 @@
+PASS PAL difficulty 1 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS PAL difficulty 2 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS PAL difficulty 3 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS PAL difficulty 4 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS new vault, repeated heart vault, new game reset
+PASS NTSC difficulty 1 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS NTSC difficulty 2 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS NTSC difficulty 3 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS NTSC difficulty 4 all 10 rates and mobilization delay; two-second delay after capture reset
+PASS new vault, repeated heart vault, new game reset

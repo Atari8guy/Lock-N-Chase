@@ -1,0 +1,2 @@
+PASS: bottom-gate spawn on new game, respawn and next vault; inward entry, closed gate blocks re-entry and open gate permits exit.
+PASS: distinct money and treasure locations, no pickup at wrong location, coin preservation, replacement and expiration.
