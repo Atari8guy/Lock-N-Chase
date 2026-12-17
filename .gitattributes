@@ -1,0 +1,9 @@
+*.xex binary
+*.car binary
+*.rom binary
+*.pdf binary
+*.png binary
+*.asm text
+*.py text
+*.txt text
+*.md text
